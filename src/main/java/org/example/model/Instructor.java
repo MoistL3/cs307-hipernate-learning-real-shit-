@@ -1,22 +1,29 @@
 package org.example.model;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 @Entity
 @Table(name = "instructors")
+
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
 public class Instructor {
     @Id
-    private int instructor_id ;
+    private int id ;
     @Column(nullable = false , length = 30)
     private String name ;
     @OneToOne
-    @JoinColumn(name = "office_id" , unique = true)
-    private int office_id ;
+    @JoinColumn(name = "id" , unique = true)
+    private Office office ;
     @OneToMany(mappedBy = "instructor")
     List<Course> courses = new ArrayList<>();
 }
