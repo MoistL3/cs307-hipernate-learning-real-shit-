@@ -11,8 +11,8 @@ public class JdbcDepartmentDemo {
     public static void main(String[] args) throws SQLException {
         String url = System.getenv().getOrDefault(
                 "DB_URL", "jdbc:oracle:thin:@//localhost:1521/FREEPDB1");
-        String user = "hr";
-        String password = "123";
+        String user = "system";
+        String password = "MySecurePassword123";
 
         try (Connection connection = DriverManager.getConnection(url, user, password)) {
             JdbcDepartmentDao dao = new JdbcDepartmentDao(connection);

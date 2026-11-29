@@ -9,7 +9,7 @@ import jakarta.persistence.Table;
 @Table(name = "DEMO_DEPARTMENTS")
 public class Department {
     @Id
-    @Column(name = "DEPARTMENT_ID")
+    @Column(name = "T_ID")
     private int id;
 
     @Column(name = "DEPARTMENT_NAME", nullable = false, length = 100)
